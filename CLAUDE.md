@@ -134,8 +134,8 @@ library(slcR)
 | `eval` | `TRUE` | Execute the code |
 | `echo` | `TRUE` | Show the source code |
 | `new_session` | `FALSE` | Start a fresh isolated SLC process for this chunk; `FALSE` reuses the shared session |
-| `input_data` | — | Comma-separated R data frame name(s) to transfer into SLC |
-| `output_data` | — | Comma-separated SLC dataset name(s) to pull back into R |
+| `input_data` | — | R data frame name(s) to transfer into SLC: comma-separated names (into `WORK`) or a list mapping libraries to names, e.g. `list(WORK = "a", mylib = "b")`. Also `input-data` |
+| `output_data` | — | SLC dataset name(s) to pull back into R, same shapes as `input_data`. Also `output-data` |
 | `show_listing` | `TRUE` | Show SAS listing (LST) output below the log (only used when no HTML table output is produced) |
 | `output_files` | — | Override: comma-separated paths to embed. Usually not needed — figures are auto-discovered |
 | `fig-cap` | — | Caption(s) for figures. Single string applied to all; list/vector assigns one per figure. **Must be set via `#\|` inside the chunk body — never in the inline header** (see below) |

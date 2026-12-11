@@ -22,7 +22,8 @@ Suggests:
     testthat (>= 3.0.0),
     arrow,
     rmarkdown,
-    htmltools
+    htmltools,
+    xfun
 Config/testthat/edition: 3
 Config/quarto/extension: slcr
 URL: https://github.com/sol-eng/slcR, https://sol-eng.github.io/slcR/

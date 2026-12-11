@@ -8,9 +8,11 @@
 #'   \describe{
 #'     \item{code}{Character vector containing the SLC code to execute}
 #'     \item{input_data}{Name(s) of R data.frame(s) to make available in SLC. Can be a
-#'       single name or comma-separated names (optional)}
+#'       single name, comma-separated names, or a named list mapping libraries to
+#'       names (optional). Also accepted as \code{input-data}.}
 #'     \item{output_data}{Name(s) for capturing SLC output data into R. Can be a single
-#'       name or comma-separated names (optional)}
+#'       name, comma-separated names, or a named list mapping libraries to names
+#'       (optional). Also accepted as \code{output-data}.}
 #'     \item{new_session}{Whether to start a fresh SLC process for this chunk
 #'       (default: FALSE). Set to TRUE for an isolated session.}
 #'     \item{show_listing}{Whether to include SAS listing (LST) output below the log
@@ -64,6 +66,37 @@
 #'   \item \code{output_files="plot.png,report.png"} - embeds additional output files
 #' }
 #'
+#' @section Libraries:
+#' Plain names refer to the \code{WORK} library. To use other libraries, name
+#' them: a list maps each library to its datasets, and unnamed entries still
+#' refer to \code{WORK}.
+#'
+#' \preformatted{```{slc, output_data = list(WORK = c("t1", "t2"), mylib = "t3")}
+#' ```}
+#'
+#' Libraries other than \code{WORK} must already be assigned in the SLC session
+#' (for example, with a \code{libname} statement in an earlier chunk, or
+#' \code{Slc$create_library()}). Because each dataset becomes an R object of
+#' the same name, a dataset name can only be used once in \code{output_data}.
+#'
+#' @section Options as comments:
+#' Instead of the chunk header, the options can be written as YAML comments at
+#' the top of the chunk, with the \code{#|} prefix. This is the natural place
+#' for a mapping of libraries to datasets. The option names may be written as
+#' \code{input_data}, \code{input-data} or \code{input.data}.
+#'
+#' \preformatted{```{slc}
+#' #| input-data: [df1, df2]
+#' #| output-data:
+#' #|   WORK: [t1, t2]
+#' #|   mylib: t3
+#' data work.t1; set work.df1; run;
+#' ```}
+#'
+#' No blank line is needed between the options and the code.
+#'
+#' Neither option has an effect if \code{eval} is \code{FALSE}.
+#'
 #' @section Global Environment Assignment:
 #' When \code{output_data} is specified, this function intentionally assigns
 #' the resulting dataset(s) to the global environment using
@@ -95,23 +128,10 @@ slc_engine <- function(options) {
       } else {
         connection <- get_shared_connection()
       }
-      work_lib  <- connection$get_library("WORK")
       slc_work  <- get_slc_work_path(connection)
 
-      # Handle input data if specified
-      input_names <- parse_multiple_names(options$input_data)
-      if (length(input_names) > 0) {
-        for (input_name in input_names) {
-          if (!exists(input_name, envir = knitr::knit_global())) {
-            stop("Object '", input_name, "' not found in global environment")
-          }
-          input_data <- get(input_name, envir = knitr::knit_global())
-          if (!is.data.frame(input_data)) {
-            stop("input_data '", input_name, "' must refer to a data.frame")
-          }
-          work_lib$create_dataset_from_dataframe(input_data, name = input_name)
-        }
-      }
+      # Copy R data frames into SLC before the code runs
+      stage_input_data(connection, get_data_option(options, "input"))
 
       # Execute the code if present
       if (nchar(code) > 0) {
@@ -218,15 +238,8 @@ slc_engine <- function(options) {
         discovered_imgs <- unique(c(log_imgs, dir_imgs))
       }
 
-      # Handle output data if specified
-      output_names <- parse_multiple_names(options$output_data)
-      if (length(output_names) > 0) {
-        for (output_name in output_names) {
-          output_df <- work_lib$get_dataset_as_dataframe(output_name)
-          # Intentional assignment to global environment for Quarto workflow
-          assign(output_name, output_df, envir = knitr::knit_global())
-        }
-      }
+      # Copy SLC datasets back into R once the code has run
+      collect_output_data(connection, get_data_option(options, "output"))
     },
     error = function(e) {
       stop(e$message)
