@@ -108,7 +108,7 @@ head(sales_data)
 Use the `input_data` chunk option to make R data available in SLC:
 
 ````{verbatim}
-```{slc input_data=sales_data}
+```{slc input_data="sales_data"}
 /* View the data in SLC */
 proc print data=sales_data;
   title "Sales Data Overview";
@@ -136,7 +136,7 @@ Obs    region    quarter    sales    costs
 Create summary statistics and new datasets:
 
 ````{verbatim}
-```{slc input_data=sales_data, output_data="summary_stats"}
+```{slc input_data="sales_data", output_data="summary_stats"}
 /* Calculate profit and summary statistics */
 data sales_with_profit;
   set sales_data;
@@ -214,7 +214,7 @@ customer_data$age_group <- cut(customer_data$age,
 ````
 
 ````{verbatim}
-```{slc input_data=customer_data, output_data="customer_analysis"}
+```{slc input_data="customer_data", output_data="customer_analysis"}
 /* Perform detailed customer analysis */
 proc means data=customer_data;
   class age_group;
@@ -281,7 +281,7 @@ if (file.exists("data/survey_data.csv")) {
 ````
 
 ````{verbatim}
-```{slc input_data=survey_data}
+```{slc input_data="survey_data"}
 /* Advanced statistical analysis */
 proc freq data=survey_data;
   tables department*satisfaction / chisq;
@@ -351,7 +351,7 @@ tryCatch({
 Document your workflow clearly:
 
 ````{verbatim}
-```{slc input_data=model_data, output_data="model_results"}
+```{slc input_data="model_data", output_data="model_results"}
 /* 
 Purpose: Fit logistic regression model for customer churn prediction
 Input: model_data (customer features and churn indicator)

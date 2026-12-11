@@ -11,9 +11,11 @@ slc_engine(options)
 \describe{
 \item{code}{Character vector containing the SLC code to execute}
 \item{input_data}{Name(s) of R data.frame(s) to make available in SLC. Can be a
-single name or comma-separated names (optional)}
+single name, comma-separated names, or a named list mapping libraries to
+names (optional). Also accepted as \code{input-data}.}
 \item{output_data}{Name(s) for capturing SLC output data into R. Can be a single
-name or comma-separated names (optional)}
+name, comma-separated names, or a named list mapping libraries to names
+(optional). Also accepted as \code{output-data}.}
 \item{new_session}{Whether to start a fresh SLC process for this chunk
 (default: FALSE). Set to TRUE for an isolated session that does not share
 state with other chunks.}
@@ -74,6 +76,41 @@ Multiple datasets can be specified using comma-separated names:
 \item \code{output_data="result1,result2"} - captures multiple datasets from SLC to R
 \item \code{output_files="a.png,b.png"} - embeds additional files not auto-discovered
 }
+}
+
+\section{Libraries}{
+
+Plain names refer to the \code{WORK} library. To use other libraries, name
+them: a list maps each library to its datasets, and unnamed entries still
+refer to \code{WORK}.
+
+\preformatted{```{slc, output_data = list(WORK = c("t1", "t2"), mylib = "t3")}
+```}
+
+Libraries other than \code{WORK} must already be assigned in the SLC session
+(for example, with a \code{libname} statement in an earlier chunk, or
+\code{Slc$create_library()}). Because each dataset becomes an R object of
+the same name, a dataset name can only be used once in \code{output_data}.
+}
+
+\section{Options as comments}{
+
+Instead of the chunk header, the options can be written as YAML comments at
+the top of the chunk, with the \code{#|} prefix. This is the natural place
+for a mapping of libraries to datasets. The option names may be written as
+\code{input_data}, \code{input-data} or \code{input.data}.
+
+\preformatted{```{slc}
+#| input-data: [df1, df2]
+#| output-data:
+#|   WORK: [t1, t2]
+#|   mylib: t3
+data work.t1; set work.df1; run;
+```}
+
+No blank line is needed between the options and the code.
+
+Neither option has an effect if \code{eval} is \code{FALSE}.
 }
 
 \section{Global Environment Assignment}{

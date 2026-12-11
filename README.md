@@ -174,3 +174,29 @@ proc means data=work.my_df noprint;
 run;
 ```
 ````
+Plain names refer to the `WORK` library. To use another library, map it to its
+datasets. The library must already be assigned in the SLC session, for example
+with a `libname` statement in an earlier chunk.
+
+Options can also be written as YAML comments at the top of the chunk, which is
+handy for these mappings. `input-data` and `output-data` are accepted as well
+as `input_data` and `output_data`:
+
+```` markdown
+```{slc}
+#| input-data: my_df
+#| output-data:
+#|   WORK: results
+#|   mylib: large_study
+proc means data=work.my_df noprint;
+  output out=work.results mean= / autoname;
+run;
+
+data mylib.large_study;
+  set work.results;
+run;
+```
+````
+
+A dataset name can only appear once in `output_data`, because each dataset
+becomes an R object with that name.
