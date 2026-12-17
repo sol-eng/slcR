@@ -1,8 +1,8 @@
-#' Altair SLC Connection Interface
+#' RapidMiner SLC Connection Interface
 #'
 #' @description
 #' The `Slc` class provides the main interface for connecting to and interacting
-#' with Altair SLC (Statistical Language Compiler). It manages the SLC process,
+#' with RapidMiner SLC (Statistical Language Compiler). It manages the SLC process,
 #' handles communication via the ORB protocol, and provides high-level methods
 #' for submitting SAS code and managing data.
 #'
@@ -196,7 +196,7 @@ Slc <- R6::R6Class(
         if (dir.exists(bindir)) {
           return(bindir)
         } else {
-          stop("WPSHOME does not point to a valid Altair SLC installation")
+          stop("WPSHOME does not point to a valid RapidMiner SLC installation")
         }
       }
 

@@ -1,6 +1,6 @@
-# slcR
+# slcR <img src="man/figures/logo.png" align="right" height="139" alt="slcR hex logo" />
 
-R interface to Altair SLC (Statistical Language Compiler).
+R interface to RapidMiner SLC (Statistical Language Compiler).
 
 ## Installation
 

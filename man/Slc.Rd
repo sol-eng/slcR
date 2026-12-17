@@ -2,10 +2,10 @@
 % Please edit documentation in R/slc_new.R
 \name{Slc}
 \alias{Slc}
-\title{Altair SLC Connection Interface}
+\title{RapidMiner SLC Connection Interface}
 \description{
 The \code{Slc} class provides the main interface for connecting to and interacting
-with Altair SLC (Statistical Language Compiler). It manages the SLC process,
+with RapidMiner SLC (Statistical Language Compiler). It manages the SLC process,
 handles communication via the ORB protocol, and provides high-level methods
 for submitting SAS code and managing data.
 }

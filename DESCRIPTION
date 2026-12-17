@@ -1,17 +1,17 @@
 Package: slcR
-Title: R Interface to Altair SLC 
+Title: R Interface to RapidMiner SLC 
 Version: 0.3.4
 Author: Michael Mayer [aut, cre]
 Maintainer: Michael Mayer <michael.mayer@posit.co>
 Authors@R: 
     person("Michael", "Mayer", email = "michael.mayer@posit.co", role = c("aut", "cre"))
-Description: Provides an R interface to Altair SLC, enabling users to execute SLC 
+Description: Provides an R interface to RapidMiner SLC, enabling users to execute SLC 
     code and transfer data between R and SLC environments. 
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
-SystemRequirements: Altair SLC (>= 2026)
+SystemRequirements: RapidMiner SLC (>= 2026)
 Imports:
     R6,
     processx,

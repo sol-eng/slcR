@@ -20,7 +20,7 @@ library(slcR)
 
 # Introduction
 
-The `slcR` package provides an R interface to Altair SLC (Statistical Language Compiler), allowing you to execute SAS code and work with SAS datasets directly from R.
+The `slcR` package provides an R interface to RapidMiner SLC (Statistical Language Compiler), allowing you to execute SAS code and work with SAS datasets directly from R.
 
 ## Basic Usage
 

@@ -4,9 +4,9 @@
 \name{slcR-package}
 \alias{slcR}
 \alias{slcR-package}
-\title{slcR: R Interface to Altair SLC}
+\title{slcR: R Interface to RapidMiner SLC}
 \description{
-Provides an R interface to Altair SLC, enabling users to execute SLC code and transfer data between R and SLC environments.
+Provides an R interface to RapidMiner SLC, enabling users to execute SLC code and transfer data between R and SLC environments.
 }
 \seealso{
 Useful links:
