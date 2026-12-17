@@ -24,6 +24,8 @@ export(slc_resource_path)
 importFrom(R6,R6Class)
 importFrom(knitr,engine_output)
 importFrom(processx,process)
-importFrom(readr,read_csv)
-importFrom(readr,write_csv)
+importFrom(readr,
+  read_csv,
+  write_csv
+)
 importFrom(tibble,tibble)

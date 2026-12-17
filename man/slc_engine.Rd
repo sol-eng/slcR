@@ -20,7 +20,7 @@ state with other chunks.}
 \item{show_listing}{Whether to include SAS listing (LST) output below the log
 (default: TRUE)}
 \item{output_files}{Override: comma-separated paths to embed as figures. Usually
-not needed — figures are auto-discovered via log parsing and the
+not needed -- figures are auto-discovered via log parsing and the
 \code{&slcr_gpath} temp directory.}
 \item{fig-cap}{Caption(s) for auto-discovered or \code{output_files} figures. A single
 string is applied to all figures; a vector/list assigns one caption per figure.}
@@ -42,8 +42,8 @@ This function handles the execution of SLC code within Quarto documents by:
 \itemize{
 \item Initializing SLC connection if needed (shared by default, or fresh if
 \code{new_session = TRUE})
-\item Exposing \code{&slcr_gpath} — a per-chunk temp directory — as a SAS macro
-variable, so user code can write figures to a known location
+\item Exposing \code{&slcr_gpath} -- a per-chunk temp directory -- as a SAS
+macro variable, so user code can write figures to a known location
 \item Executing the SLC code
 \item Capturing output, log, and listing
 \item Auto-discovering figures via two complementary mechanisms:
@@ -52,10 +52,9 @@ variable, so user code can write figures to a known location
 \item Transferring output data from SLC to R if specified
 }
 }
-
 \section{ODS GRAPHICS figure capture}{
 
-Two auto-discovery mechanisms work together — no \code{output_files} needed in most cases:
+Two auto-discovery mechanisms work together -- no \code{output_files} needed in most cases:
 \enumerate{
 \item \strong{Log parsing}: after each chunk the engine scans the SAS log for
 \code{NOTE: Successfully written image ...} lines. This captures figures
@@ -82,3 +81,4 @@ When \code{output_data} is specified, this function intentionally assigns
 the resulting dataset(s) to the global environment using
 \code{assign(..., envir = knitr::knit_global())}.
 }
+

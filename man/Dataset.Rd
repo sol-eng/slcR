@@ -48,7 +48,7 @@ dataset$close()
 
 
 ## ------------------------------------------------
-## Method `Dataset$new`
+## Method `Dataset$new()`
 ## ------------------------------------------------
 
 \dontrun{
@@ -57,7 +57,7 @@ dataset <- work_lib$open_dataset("mytable")
 }
 
 ## ------------------------------------------------
-## Method `Dataset$close`
+## Method `Dataset$close()`
 ## ------------------------------------------------
 
 \dontrun{
@@ -67,7 +67,7 @@ dataset$close()
 }
 
 ## ------------------------------------------------
-## Method `Dataset$get_nobs`
+## Method `Dataset$get_nobs()`
 ## ------------------------------------------------
 
 \dontrun{
@@ -77,7 +77,7 @@ cat("Dataset has", nrows, "observations\n")
 }
 
 ## ------------------------------------------------
-## Method `Dataset$get_nvars`
+## Method `Dataset$get_nvars()`
 ## ------------------------------------------------
 
 \dontrun{
@@ -87,7 +87,7 @@ cat("Dataset has", ncols, "variables\n")
 }
 
 ## ------------------------------------------------
-## Method `Dataset$to_dataframe`
+## Method `Dataset$to_dataframe()`
 ## ------------------------------------------------
 
 \dontrun{
@@ -98,180 +98,170 @@ df <- work_lib$get_dataset_as_dataframe("mytable")
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-Dataset-new}{\code{Dataset$new()}}
-\item \href{#method-Dataset-close}{\code{Dataset$close()}}
-\item \href{#method-Dataset-get_nobs}{\code{Dataset$get_nobs()}}
-\item \href{#method-Dataset-get_nvars}{\code{Dataset$get_nvars()}}
-\item \href{#method-Dataset-to_dataframe}{\code{Dataset$to_dataframe()}}
-\item \href{#method-Dataset-clone}{\code{Dataset$clone()}}
-}
+  \itemize{
+    \item \href{#method-Dataset-initialize}{\code{Dataset$new()}}
+    \item \href{#method-Dataset-close}{\code{Dataset$close()}}
+    \item \href{#method-Dataset-get_nobs}{\code{Dataset$get_nobs()}}
+    \item \href{#method-Dataset-get_nvars}{\code{Dataset$get_nvars()}}
+    \item \href{#method-Dataset-to_dataframe}{\code{Dataset$to_dataframe()}}
+    \item \href{#method-Dataset-clone}{\code{Dataset$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Dataset-new"></a>}}
-\if{latex}{\out{\hypertarget{method-Dataset-new}{}}}
-\subsection{Method \code{new()}}{
-Create a new Dataset object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Dataset$new(dataset)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dataset}}{A WpsDataset object representing the SAS dataset}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-A new Dataset object
-}
-\subsection{Examples}{
-\if{html}{\out{<div class="r example copy">}}
-\preformatted{\dontrun{
-# Usually created via Library$open_dataset() rather than directly
+\if{html}{\out{<a id="method-Dataset-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-Dataset-initialize}{}}}
+\subsection{\code{Dataset$new()}}{
+  Create a new Dataset object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Dataset$new(dataset)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{dataset}}{A WpsDataset object representing the SAS dataset}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    A new Dataset object
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{# Usually created via Library$open_dataset() rather than directly
 dataset <- work_lib$open_dataset("mytable")
 }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
 
-}
-
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Dataset-close"></a>}}
 \if{latex}{\out{\hypertarget{method-Dataset-close}{}}}
-\subsection{Method \code{close()}}{
-Close the dataset and free resources
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Dataset$close()}\if{html}{\out{</div>}}
-}
-
-\subsection{Details}{
-Closes the dataset connection and frees any associated resources.
+\subsection{\code{Dataset$close()}}{
+  Close the dataset and free resources
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Dataset$close()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    Closes the dataset connection and frees any associated resources.
 It's good practice to close datasets when finished with them,
 especially in long-running sessions.
-}
-
-\subsection{Returns}{
-Invisible self (for method chaining)
-}
-\subsection{Examples}{
-\if{html}{\out{<div class="r example copy">}}
-\preformatted{\dontrun{
-dataset <- work_lib$open_dataset("mytable")
+  }
+  \subsection{Returns}{
+    Invisible self (for method chaining)
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{dataset <- work_lib$open_dataset("mytable")
 # ... work with dataset ...
 dataset$close()
 }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
 
-}
-
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Dataset-get_nobs"></a>}}
 \if{latex}{\out{\hypertarget{method-Dataset-get_nobs}{}}}
-\subsection{Method \code{get_nobs()}}{
-Get the number of observations (rows) in the dataset
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Dataset$get_nobs()}\if{html}{\out{</div>}}
-}
-
-\subsection{Returns}{
-Integer number of observations
-}
-\subsection{Examples}{
-\if{html}{\out{<div class="r example copy">}}
-\preformatted{\dontrun{
-dataset <- work_lib$open_dataset("mytable")
+\subsection{\code{Dataset$get_nobs()}}{
+  Get the number of observations (rows) in the dataset
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Dataset$get_nobs()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Integer number of observations
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{dataset <- work_lib$open_dataset("mytable")
 nrows <- dataset$get_nobs()
 cat("Dataset has", nrows, "observations\n")
 }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
 
-}
-
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Dataset-get_nvars"></a>}}
 \if{latex}{\out{\hypertarget{method-Dataset-get_nvars}{}}}
-\subsection{Method \code{get_nvars()}}{
-Get the number of variables (columns) in the dataset
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Dataset$get_nvars()}\if{html}{\out{</div>}}
-}
-
-\subsection{Returns}{
-Integer number of variables
-}
-\subsection{Examples}{
-\if{html}{\out{<div class="r example copy">}}
-\preformatted{\dontrun{
-dataset <- work_lib$open_dataset("mytable")
+\subsection{\code{Dataset$get_nvars()}}{
+  Get the number of variables (columns) in the dataset
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Dataset$get_nvars()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Integer number of variables
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{dataset <- work_lib$open_dataset("mytable")
 ncols <- dataset$get_nvars()
 cat("Dataset has", ncols, "variables\n")
 }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
 
-}
-
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Dataset-to_dataframe"></a>}}
 \if{latex}{\out{\hypertarget{method-Dataset-to_dataframe}{}}}
-\subsection{Method \code{to_dataframe()}}{
-Convert dataset to an R data frame
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Dataset$to_dataframe(format = "csv")}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{format}}{Character string data format ("csv" or "parquet")}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Details}{
-This method is not yet fully implemented. Use the Library class
+\subsection{\code{Dataset$to_dataframe()}}{
+  Convert dataset to an R data frame
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Dataset$to_dataframe(format = "csv")}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{format}}{Character string data format ("csv" or "parquet")}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    This method is not yet fully implemented. Use the Library class
 method \code{get_dataset_as_dataframe()} instead, which uses PROC EXPORT
 to convert SAS datasets to R data frames.
-}
-
-\subsection{Returns}{
-Data frame (currently not implemented)
-}
-\subsection{Examples}{
-\if{html}{\out{<div class="r example copy">}}
-\preformatted{\dontrun{
-# Use this instead:
+  }
+  \subsection{Returns}{
+    Data frame (currently not implemented)
+  }
+  \subsection{Examples}{
+    \if{html}{\out{<div class="r example copy">}}
+    \preformatted{# Use this instead:
 work_lib <- slc$get_library("WORK")
 df <- work_lib$get_dataset_as_dataframe("mytable")
 }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
 
-}
-
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Dataset-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-Dataset-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Dataset$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{Dataset$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Dataset$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

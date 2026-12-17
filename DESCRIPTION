@@ -10,7 +10,6 @@ Description: Provides an R interface to RapidMiner SLC, enabling users to execut
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 SystemRequirements: RapidMiner SLC (>= 2026)
 Imports:
     R6,
@@ -28,3 +27,4 @@ Config/quarto/extension: slcr
 URL: https://github.com/sol-eng/slcR, https://sol-eng.github.io/slcR/
 BugReports: https://github.com/sol-eng/slcR/issues
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.2

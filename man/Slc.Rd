@@ -76,292 +76,323 @@ slc$shutdown()
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-Slc-new}{\code{Slc$new()}}
-\item \href{#method-Slc-find_slc_binary}{\code{Slc$find_slc_binary()}}
-\item \href{#method-Slc-get_binary_folder_name}{\code{Slc$get_binary_folder_name()}}
-\item \href{#method-Slc-get_binary_search_paths}{\code{Slc$get_binary_search_paths()}}
-\item \href{#method-Slc-get_binary_name}{\code{Slc$get_binary_name()}}
-\item \href{#method-Slc-submit}{\code{Slc$submit()}}
-\item \href{#method-Slc-submit_file}{\code{Slc$submit_file()}}
-\item \href{#method-Slc-get_library}{\code{Slc$get_library()}}
-\item \href{#method-Slc-create_library}{\code{Slc$create_library()}}
-\item \href{#method-Slc-get_library_names}{\code{Slc$get_library_names()}}
-\item \href{#method-Slc-get_macro_variable}{\code{Slc$get_macro_variable()}}
-\item \href{#method-Slc-set_macro_variable}{\code{Slc$set_macro_variable()}}
-\item \href{#method-Slc-get_log}{\code{Slc$get_log()}}
-\item \href{#method-Slc-get_listing_output}{\code{Slc$get_listing_output()}}
-\item \href{#method-Slc-clear_listing_output}{\code{Slc$clear_listing_output()}}
-\item \href{#method-Slc-shutdown}{\code{Slc$shutdown()}}
-\item \href{#method-Slc-clone}{\code{Slc$clone()}}
-}
+  \itemize{
+    \item \href{#method-Slc-initialize}{\code{Slc$new()}}
+    \item \href{#method-Slc-find_slc_binary}{\code{Slc$find_slc_binary()}}
+    \item \href{#method-Slc-get_binary_folder_name}{\code{Slc$get_binary_folder_name()}}
+    \item \href{#method-Slc-get_binary_search_paths}{\code{Slc$get_binary_search_paths()}}
+    \item \href{#method-Slc-get_binary_name}{\code{Slc$get_binary_name()}}
+    \item \href{#method-Slc-submit}{\code{Slc$submit()}}
+    \item \href{#method-Slc-submit_file}{\code{Slc$submit_file()}}
+    \item \href{#method-Slc-get_library}{\code{Slc$get_library()}}
+    \item \href{#method-Slc-create_library}{\code{Slc$create_library()}}
+    \item \href{#method-Slc-get_library_names}{\code{Slc$get_library_names()}}
+    \item \href{#method-Slc-get_macro_variable}{\code{Slc$get_macro_variable()}}
+    \item \href{#method-Slc-set_macro_variable}{\code{Slc$set_macro_variable()}}
+    \item \href{#method-Slc-get_log}{\code{Slc$get_log()}}
+    \item \href{#method-Slc-get_listing_output}{\code{Slc$get_listing_output()}}
+    \item \href{#method-Slc-clear_listing_output}{\code{Slc$clear_listing_output()}}
+    \item \href{#method-Slc-shutdown}{\code{Slc$shutdown()}}
+    \item \href{#method-Slc-clone}{\code{Slc$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Slc-new"></a>}}
-\if{latex}{\out{\hypertarget{method-Slc-new}{}}}
-\subsection{Method \code{new()}}{
-Create new SLC connection
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$new(sys_options = list())}\if{html}{\out{</div>}}
+\if{html}{\out{<a id="method-Slc-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-Slc-initialize}{}}}
+\subsection{\code{Slc$new()}}{
+  Create new SLC connection
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$new(sys_options = list())}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{sys_options}}{List of system options}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{sys_options}}{List of system options}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-find_slc_binary"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-find_slc_binary}{}}}
-\subsection{Method \code{find_slc_binary()}}{
-Find SLC binary directory
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$find_slc_binary()}\if{html}{\out{</div>}}
+\subsection{\code{Slc$find_slc_binary()}}{
+  Find SLC binary directory
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$find_slc_binary()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Path to binary directory or NULL
+  }
 }
 
-\subsection{Returns}{
-Path to binary directory or NULL
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-get_binary_folder_name"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-get_binary_folder_name}{}}}
-\subsection{Method \code{get_binary_folder_name()}}{
-Get binary folder name based on OS
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$get_binary_folder_name()}\if{html}{\out{</div>}}
+\subsection{\code{Slc$get_binary_folder_name()}}{
+  Get binary folder name based on OS
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$get_binary_folder_name()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Folder name string
+  }
 }
 
-\subsection{Returns}{
-Folder name string
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-get_binary_search_paths"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-get_binary_search_paths}{}}}
-\subsection{Method \code{get_binary_search_paths()}}{
-Get binary search paths
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$get_binary_search_paths()}\if{html}{\out{</div>}}
+\subsection{\code{Slc$get_binary_search_paths()}}{
+  Get binary search paths
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$get_binary_search_paths()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Character vector of paths
+  }
 }
 
-\subsection{Returns}{
-Character vector of paths
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-get_binary_name"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-get_binary_name}{}}}
-\subsection{Method \code{get_binary_name()}}{
-Get binary name
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$get_binary_name()}\if{html}{\out{</div>}}
+\subsection{\code{Slc$get_binary_name()}}{
+  Get binary name
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$get_binary_name()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Binary name string
+  }
 }
 
-\subsection{Returns}{
-Binary name string
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-submit"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-submit}{}}}
-\subsection{Method \code{submit()}}{
-Submit SAS code
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$submit(text)}\if{html}{\out{</div>}}
+\subsection{\code{Slc$submit()}}{
+  Submit SAS code
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$submit(text)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{text}}{SAS code string}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Integer return code
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{text}}{SAS code string}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Integer return code
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-submit_file"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-submit_file}{}}}
-\subsection{Method \code{submit_file()}}{
-Submit SAS code from file
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$submit_file(filename)}\if{html}{\out{</div>}}
+\subsection{\code{Slc$submit_file()}}{
+  Submit SAS code from file
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$submit_file(filename)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{filename}}{Path to file}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Integer return code
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{filename}}{Path to file}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Integer return code
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-get_library"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-get_library}{}}}
-\subsection{Method \code{get_library()}}{
-Get library reference
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$get_library(name = "WORK")}\if{html}{\out{</div>}}
+\subsection{\code{Slc$get_library()}}{
+  Get library reference
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$get_library(name = "WORK")}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{name}}{Library name (default "WORK")}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Library object
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{name}}{Library name (default "WORK")}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Library object
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-create_library"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-create_library}{}}}
-\subsection{Method \code{create_library()}}{
-Create new library
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$create_library(name, path, engine = "WPD")}\if{html}{\out{</div>}}
+\subsection{\code{Slc$create_library()}}{
+  Create new library
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$create_library(name, path, engine = "WPD")}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{name}}{Library name}
+      \item{\code{path}}{Library path}
+      \item{\code{engine}}{Engine name (default "WPD")}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Library object
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{name}}{Library name}
-
-\item{\code{path}}{Library path}
-
-\item{\code{engine}}{Engine name (default "WPD")}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Library object
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-get_library_names"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-get_library_names}{}}}
-\subsection{Method \code{get_library_names()}}{
-Get library names
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$get_library_names()}\if{html}{\out{</div>}}
+\subsection{\code{Slc$get_library_names()}}{
+  Get library names
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$get_library_names()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Character vector of library names
+  }
 }
 
-\subsection{Returns}{
-Character vector of library names
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-get_macro_variable"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-get_macro_variable}{}}}
-\subsection{Method \code{get_macro_variable()}}{
-Get macro variable value
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$get_macro_variable(name)}\if{html}{\out{</div>}}
+\subsection{\code{Slc$get_macro_variable()}}{
+  Get macro variable value
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$get_macro_variable(name)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{name}}{Variable name}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    String value
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{name}}{Variable name}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-String value
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-set_macro_variable"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-set_macro_variable}{}}}
-\subsection{Method \code{set_macro_variable()}}{
-Set macro variable
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$set_macro_variable(name, value)}\if{html}{\out{</div>}}
+\subsection{\code{Slc$set_macro_variable()}}{
+  Set macro variable
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$set_macro_variable(name, value)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{name}}{Variable name}
+      \item{\code{value}}{Variable value}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{name}}{Variable name}
-
-\item{\code{value}}{Variable value}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-get_log"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-get_log}{}}}
-\subsection{Method \code{get_log()}}{
-Get log output
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$get_log()}\if{html}{\out{</div>}}
+\subsection{\code{Slc$get_log()}}{
+  Get log output
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$get_log()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    String
+  }
 }
 
-\subsection{Returns}{
-String
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-get_listing_output"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-get_listing_output}{}}}
-\subsection{Method \code{get_listing_output()}}{
-Get listing output
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$get_listing_output()}\if{html}{\out{</div>}}
+\subsection{\code{Slc$get_listing_output()}}{
+  Get listing output
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$get_listing_output()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    String
+  }
 }
 
-\subsection{Returns}{
-String
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-clear_listing_output"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-clear_listing_output}{}}}
-\subsection{Method \code{clear_listing_output()}}{
-Clear listing output
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$clear_listing_output()}\if{html}{\out{</div>}}
+\subsection{\code{Slc$clear_listing_output()}}{
+  Clear listing output
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$clear_listing_output()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-shutdown"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-shutdown}{}}}
-\subsection{Method \code{shutdown()}}{
-Shutdown SLC connection
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$shutdown()}\if{html}{\out{</div>}}
+\subsection{\code{Slc$shutdown()}}{
+  Shutdown SLC connection
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$shutdown()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Slc-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-Slc-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Slc$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{Slc$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Slc$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

@@ -6,6 +6,8 @@
 \alias{slcR-package}
 \title{slcR: R Interface to RapidMiner SLC}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 Provides an R interface to RapidMiner SLC, enabling users to execute SLC code and transfer data between R and SLC environments.
 }
 \seealso{
@@ -19,6 +21,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Michael Mayer \email{michael.mayer@posit.co}
+
+Authors:
+\itemize{
+  \item Michael Mayer \email{michael.mayer@posit.co}
+}
 
 }
 \keyword{internal}

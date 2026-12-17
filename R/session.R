@@ -5,7 +5,7 @@
 #' document finishes rendering.
 #'
 #' @return An \code{Slc} object
-#' @keywords internal
+#' @noRd
 get_shared_connection <- function() {
   conn <- .slcr_env$connection
 
@@ -36,7 +36,7 @@ get_shared_connection <- function() {
 #'
 #' Safe to call even when no connection is cached.
 #'
-#' @keywords internal
+#' @noRd
 shutdown_shared_connection <- function() {
   if (exists("connection", envir = .slcr_env, inherits = FALSE)) {
     conn <- .slcr_env$connection

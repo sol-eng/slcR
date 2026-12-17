@@ -12,13 +12,14 @@
 #'     \item{output_data}{Name(s) for capturing SLC output data into R. Can be a single
 #'       name or comma-separated names (optional)}
 #'     \item{new_session}{Whether to start a fresh SLC process for this chunk
-#'       (default: FALSE). Set to TRUE for an isolated session.}
+#'       (default: FALSE). Set to TRUE for an isolated session that does not share
+#'       state with other chunks.}
 #'     \item{show_listing}{Whether to include SAS listing (LST) output below the log
 #'       (default: TRUE)}
-#'     \item{output_files}{Path(s) to files written by SLC code (e.g. PNG images). Can
-#'       be a single path or comma-separated paths (optional). Figures are also
-#'       auto-discovered -- use this only when the auto-discovery misses a file.}
-#'     \item{fig-cap}{Caption(s) for auto-discovered or output_files figures. A single
+#'     \item{output_files}{Override: comma-separated paths to embed as figures. Usually
+#'       not needed -- figures are auto-discovered via log parsing and the
+#'       \code{&slcr_gpath} temp directory.}
+#'     \item{fig-cap}{Caption(s) for auto-discovered or \code{output_files} figures. A single
 #'       string is applied to all figures; a vector/list assigns one caption per figure.}
 #'     \item{eval}{Whether to evaluate the code (default: TRUE)}
 #'     \item{echo}{Whether to show the code (default: TRUE)}
@@ -31,29 +32,27 @@
 #' @details
 #' This function handles the execution of SLC code within Quarto documents by:
 #' \itemize{
-#'   \item Initializing SLC connection if needed
+#'   \item Initializing SLC connection if needed (shared by default, or fresh if
+#'     \code{new_session = TRUE})
 #'   \item Exposing \code{&slcr_gpath} -- a per-chunk temp directory -- as a SAS
-#'     macro variable, so user code can write figures to a known location with e.g.
-#'     \code{ods html body='...' gpath="&slcr_gpath"}
+#'     macro variable, so user code can write figures to a known location
 #'   \item Executing the SLC code
-#'   \item Capturing output and logs
+#'   \item Capturing output, log, and listing
 #'   \item Auto-discovering figures via two complementary mechanisms:
 #'     (1) parsing \code{NOTE: Successfully written image <path>} from the SAS log,
-#'     (2) scanning \code{&slcr_gpath} for any new image files
-#'   \item Rendering figures inline via proper Quarto/pandoc figure markdown
+#'     (2) scanning \code{&slcr_gpath} for new image files
 #'   \item Transferring output data from SLC to R if specified
 #' }
 #'
 #' @section ODS GRAPHICS figure capture:
-#' Two auto-discovery mechanisms work together -- no \code{output_files} needed:
+#' Two auto-discovery mechanisms work together -- no \code{output_files} needed in most cases:
 #' \enumerate{
 #'   \item \strong{Log parsing}: after each chunk the engine scans the SAS log for
 #'     \code{NOTE: Successfully written image ...} lines. This captures figures
 #'     regardless of where ODS writes them.
 #'   \item \strong{slcr_gpath scan}: figures written to \code{&slcr_gpath} (a
-#'     per-chunk temp directory) are also collected. This supports the explicit
-#'     \code{ods html gpath="&slcr_gpath"} pattern and is useful when the default
-#'     ODS destination is not listing-based.
+#'     per-chunk temp directory) are also collected. Use with
+#'     \code{ods html gpath="&slcr_gpath"} for explicit placement.
 #' }
 #'
 #' @section Multiple datasets:
@@ -61,7 +60,7 @@
 #' \itemize{
 #'   \item \code{input_data="df1,df2,df3"} - transfers multiple R data.frames to SLC
 #'   \item \code{output_data="result1,result2"} - captures multiple datasets from SLC to R
-#'   \item \code{output_files="plot.png,report.png"} - embeds additional output files
+#'   \item \code{output_files="a.png,b.png"} - embeds additional files not auto-discovered
 #' }
 #'
 #' @section Global Environment Assignment:
@@ -275,7 +274,7 @@ slc_engine <- function(options) {
 #'
 #' @param log_text Character scalar containing the full SAS log.
 #' @return Character vector of existing image file paths (may be length 0).
-#' @keywords internal
+#' @noRd
 extract_image_paths_from_log <- function(log_text) {
   if (!nzchar(log_text)) return(character(0))
 
@@ -318,7 +317,7 @@ extract_image_paths_from_log <- function(log_text) {
 
 
 #' List image files in a directory (png, svg, jpg/jpeg)
-#' @keywords internal
+#' @noRd
 list_image_files <- function(dir) {
   list.files(dir, pattern = "\\.(png|svg|jpg|jpeg)$",
              full.names = TRUE, ignore.case = TRUE)
@@ -339,7 +338,7 @@ list_image_files <- function(dir) {
 #'   (single string or character/list vector, one entry per image).
 #' @return A character string of figure markdown, or \code{NULL} if \code{paths}
 #'   is empty or no files are found.
-#' @keywords internal
+#' @noRd
 render_slc_figures <- function(paths, options) {
   if (length(paths) == 0) return(NULL)
 
@@ -416,23 +415,15 @@ parse_multiple_names <- function(names_string) {
 #'
 #' @param options knitr chunk options list; uses \code{output_files} field
 #' @return Character string of figure markdown, or \code{NULL}
-#' @keywords internal
+#' @noRd
 embed_output_files <- function(options) {
   paths <- parse_multiple_names(options$output_files)
   render_slc_figures(paths, options)
 }
 
 
-#' Extract the content of the <body> element from an ODS HTML file
-#'
-#' Returns everything inside the \code{<body>} tag, stripping the outer element
-#' itself.  Falls back to the full file if no body element is found.
-#'
-#' @param html Character scalar containing raw ODS HTML.
-#' @return Character scalar of body content, or empty string.
-#' @keywords internal
 #' Get the SLC WORK library filesystem path (cached per connection)
-#' @keywords internal
+#' @noRd
 get_slc_work_path <- function(connection) {
   cached <- .slcr_env$slc_work_path
   if (!is.null(cached)) return(cached)
@@ -459,7 +450,7 @@ get_slc_work_path <- function(connection) {
 #' @param paths Character vector of paths as returned by \code{extract_image_paths_from_log}.
 #' @param slc_work Absolute path to the SLC WORK directory, or NULL.
 #' @return Character vector of absolute paths for files that exist.
-#' @keywords internal
+#' @noRd
 resolve_slc_image_paths <- function(paths, slc_work) {
   if (length(paths) == 0) return(character(0))
   result <- character(0)
@@ -509,5 +500,5 @@ extract_ods_html_body <- function(html) {
 
 
 #' Null-coalescing operator (internal)
-#' @keywords internal
+#' @noRd
 `%||%` <- function(x, y) if (is.null(x)) y else x
