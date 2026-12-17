@@ -3,6 +3,9 @@
 \name{Library}
 \alias{Library}
 \title{SAS Library Interface}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator. Instances are normally created by \link{Slc} methods rather than directly.
+}
 \description{
 The \code{Library} class provides a high-level R interface to SAS libraries in SLC.
 It allows you to list datasets, open existing datasets, create new datasets,

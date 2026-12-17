@@ -3,6 +3,9 @@
 \name{WpsDataset}
 \alias{WpsDataset}
 \title{WPS Dataset Object}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator for the dataset stub object.
+}
 \description{
 Stub class for WPS Dataset
 }

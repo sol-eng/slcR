@@ -37,6 +37,7 @@
 #' dataset <- work_lib$open_dataset("cars_data")
 #' }
 #'
+#' @return An [R6::R6Class] generator. Instances are normally created by [Slc] methods rather than directly.
 #' @export
 Library <- R6::R6Class(
   "Library",

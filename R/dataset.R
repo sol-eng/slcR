@@ -43,6 +43,7 @@
 #' dataset$close()
 #' }
 #'
+#' @return An [R6::R6Class] generator. Instances are normally created by [Library] methods rather than directly.
 #' @export
 Dataset <- R6::R6Class(
   "Dataset",

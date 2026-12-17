@@ -3,6 +3,9 @@
 \name{CdrBuffer}
 \alias{CdrBuffer}
 \title{CDR Buffer for Binary Wire Format}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator. Call \code{CdrBuffer$new()} to create a buffer.
+}
 \description{
 Buffer class for reading and writing the binary wire format used by the ORB.
 This implements the Common Data Representation (CDR) protocol for marshalling

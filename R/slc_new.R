@@ -68,6 +68,7 @@
 #' slc$shutdown()
 #' }
 #'
+#' @return An [R6::R6Class] generator. Call `Slc$new()` to start an SLC process and return a connection object.
 #' @export
 Slc <- R6::R6Class(
   "Slc",

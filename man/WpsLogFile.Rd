@@ -3,6 +3,9 @@
 \name{WpsLogFile}
 \alias{WpsLogFile}
 \title{WPS Log File Object}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator for the log file stub object.
+}
 \description{
 Stub class for WPS Log File
 }

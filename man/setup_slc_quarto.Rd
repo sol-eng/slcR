@@ -6,6 +6,14 @@
 \usage{
 setup_slc_quarto()
 }
+\value{
+\code{NULL}, invisibly. Called for its side effects.
+}
 \description{
-Setup SLC for Quarto (called automatically when library is loaded)
+Registers the \code{slc} knitr engine if it is not already registered and, when
+called from a Quarto rendering context, emits the HTML resources needed to
+display SLC output.
+}
+\examples{
+setup_slc_quarto()
 }

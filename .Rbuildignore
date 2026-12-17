@@ -1,1 +1,7 @@
 ^data-raw$
+^\.github$
+^CLAUDE\.md$
+^_pkgdown\.yml$
+^cran-comments\.md$
+^docs$
+^pkgdown$

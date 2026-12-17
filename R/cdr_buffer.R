@@ -5,6 +5,7 @@
 #' This implements the Common Data Representation (CDR) protocol for marshalling
 #' data between R and the SLC process.
 #'
+#' @return An [R6::R6Class] generator. Call `CdrBuffer$new()` to create a buffer.
 #' @export
 CdrBuffer <- R6::R6Class(
   "CdrBuffer",

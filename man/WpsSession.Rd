@@ -3,6 +3,9 @@
 \name{WpsSession}
 \alias{WpsSession}
 \title{WPS Session Object}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator for the session stub object.
+}
 \description{
 Stub class for WPS Session interface
 }

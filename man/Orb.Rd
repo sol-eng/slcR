@@ -3,6 +3,9 @@
 \name{Orb}
 \alias{Orb}
 \title{Object Request Broker (ORB)}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator. Call \code{Orb$new()} to create an ORB instance.
+}
 \description{
 Main ORB class for managing communication with SLC
 }

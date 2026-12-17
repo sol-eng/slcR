@@ -1,6 +1,7 @@
 #' WPS Server Object
 #'
 #' @description Stub class for WPS Server interface
+#' @return An [R6::R6Class] generator for the server stub object.
 #' @export
 WpsServer <- R6::R6Class(
   "WpsServer",
@@ -75,6 +76,7 @@ WpsServer <- R6::R6Class(
 #' WPS Session Object
 #'
 #' @description Stub class for WPS Session interface
+#' @return An [R6::R6Class] generator for the session stub object.
 #' @export
 WpsSession <- R6::R6Class(
   "WpsSession",
@@ -290,6 +292,7 @@ WpsSession <- R6::R6Class(
 #' WPS Libref Object
 #'
 #' @description Stub class for WPS Library reference
+#' @return An [R6::R6Class] generator for the library reference stub object.
 #' @export
 WpsLibref <- R6::R6Class(
   "WpsLibref",
@@ -389,6 +392,7 @@ WpsLibref <- R6::R6Class(
 #' WPS Dataset Object
 #'
 #' @description Stub class for WPS Dataset
+#' @return An [R6::R6Class] generator for the dataset stub object.
 #' @export
 WpsDataset <- R6::R6Class(
   "WpsDataset",
@@ -453,6 +457,7 @@ WpsDataset <- R6::R6Class(
 #' WPS Log File Object
 #'
 #' @description Stub class for WPS Log File
+#' @return An [R6::R6Class] generator for the log file stub object.
 #' @export
 WpsLogFile <- R6::R6Class(
   "WpsLogFile",
@@ -548,6 +553,7 @@ WpsLogFile <- R6::R6Class(
 #' WPS Listing File Object
 #'
 #' @description Stub class for WPS Listing File
+#' @return An [R6::R6Class] generator for the listing file stub object.
 #' @export
 WpsListingFile <- R6::R6Class(
   "WpsListingFile",

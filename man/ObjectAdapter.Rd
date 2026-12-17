@@ -3,6 +3,9 @@
 \name{ObjectAdapter}
 \alias{ObjectAdapter}
 \title{Object Adapter}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator for the servant object adapter.
+}
 \description{
 Manages servant objects in the ORB
 }

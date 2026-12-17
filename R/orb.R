@@ -55,6 +55,7 @@ BufferPool <- R6::R6Class(
 #' Object Request Broker (ORB)
 #'
 #' @description Main ORB class for managing communication with SLC
+#' @return An [R6::R6Class] generator. Call `Orb$new()` to create an ORB instance.
 #' @export
 Orb <- R6::R6Class(
   "Orb",

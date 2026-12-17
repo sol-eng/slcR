@@ -3,6 +3,9 @@
 \name{WpsLibref}
 \alias{WpsLibref}
 \title{WPS Libref Object}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator for the library reference stub object.
+}
 \description{
 Stub class for WPS Library reference
 }

@@ -4,11 +4,11 @@
 \name{slcR-package}
 \alias{slcR}
 \alias{slcR-package}
-\title{slcR: R Interface to RapidMiner SLC}
+\title{slcR: Interface to 'RapidMiner SLC'}
 \description{
 \if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
 
-Provides an R interface to RapidMiner SLC, enabling users to execute SLC code and transfer data between R and SLC environments.
+Run SAS language code from R using the 'RapidMiner SLC' (Statistical Language Compiler) engine. Communicates with a local installation of 'SLC' by implementing its Object Request Broker (ORB) protocol and 'WPS Link' interface natively in R, so no 'Python' dependency is needed. Provides tools to submit code, retrieve logs and listings, manage libraries, datasets and macro variables, and transfer data frames between R and 'SLC'. Also registers a 'knitr' engine and ships a 'Quarto' extension so that 'SLC' code chunks can be executed inside documents. Requires a separate installation of 'RapidMiner SLC'.
 }
 \seealso{
 Useful links:
@@ -25,6 +25,11 @@ Useful links:
 Authors:
 \itemize{
   \item Michael Mayer \email{michael.mayer@posit.co}
+}
+
+Other contributors:
+\itemize{
+  \item Posit Software, PBC (ROR: 03wc8by49, \verb{https://ror.org/03wc8by49}) [copyright holder, funder]
 }
 
 }

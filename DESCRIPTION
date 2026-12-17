@@ -1,12 +1,20 @@
 Package: slcR
-Title: R Interface to RapidMiner SLC 
-Version: 0.3.4
-Author: Michael Mayer [aut, cre]
-Maintainer: Michael Mayer <michael.mayer@posit.co>
-Authors@R: 
-    person("Michael", "Mayer", email = "michael.mayer@posit.co", role = c("aut", "cre"))
-Description: Provides an R interface to RapidMiner SLC, enabling users to execute SLC 
-    code and transfer data between R and SLC environments. 
+Title: Interface to 'RapidMiner SLC'
+Version: 0.4.0
+Authors@R: c(
+    person("Michael", "Mayer", , "michael.mayer@posit.co", role = c("aut", "cre")),
+    person("Posit Software, PBC", role = c("cph", "fnd"),
+           comment = c(ROR = "03wc8by49"))
+  )
+Description: Run SAS language code from R using the 'RapidMiner SLC'
+    (Statistical Language Compiler) engine. Communicates with a local
+    installation of 'SLC' by implementing its Object Request Broker (ORB)
+    protocol and 'WPS Link' interface natively in R, so no 'Python'
+    dependency is needed. Provides tools to submit code, retrieve logs and
+    listings, manage libraries, datasets and macro variables, and transfer
+    data frames between R and 'SLC'. Also registers a 'knitr' engine and
+    ships a 'Quarto' extension so that 'SLC' code chunks can be executed
+    inside documents. Requires a separate installation of 'RapidMiner SLC'.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

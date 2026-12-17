@@ -1,6 +1,7 @@
 #' ORB Object Reference
 #'
 #' @description Represents a reference to a remote object in the ORB
+#' @return An [R6::R6Class] generator for remote object references.
 #' @export
 OrbObject <- R6::R6Class("OrbObject",
   private = list(
@@ -153,6 +154,7 @@ OrbObject <- R6::R6Class("OrbObject",
 #' Object Adapter
 #'
 #' @description Manages servant objects in the ORB
+#' @return An [R6::R6Class] generator for the servant object adapter.
 #' @export
 ObjectAdapter <- R6::R6Class("ObjectAdapter",
   private = list(

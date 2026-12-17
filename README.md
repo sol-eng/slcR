@@ -4,7 +4,13 @@ R interface to RapidMiner SLC (Statistical Language Compiler).
 
 ## Installation
 
-You can install the development version of slcR from GitHub with:
+You can install the released version of slcR from CRAN with:
+
+``` r
+install.packages("slcR")
+```
+
+You can install the development version from GitHub with:
 
 ``` r
 # install.packages("devtools")

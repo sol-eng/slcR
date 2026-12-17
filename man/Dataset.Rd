@@ -3,6 +3,9 @@
 \name{Dataset}
 \alias{Dataset}
 \title{SAS Dataset Interface}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator. Instances are normally created by \link{Library} methods rather than directly.
+}
 \description{
 The \code{Dataset} class provides an interface to individual SAS datasets in SLC.
 It allows you to query dataset properties like the number of observations

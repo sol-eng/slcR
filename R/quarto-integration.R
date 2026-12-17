@@ -49,6 +49,14 @@ slc_quarto_resources <- function() {
 }
 
 #' Setup SLC for Quarto (called automatically when library is loaded)
+#'
+#' Registers the `slc` knitr engine if it is not already registered and, when
+#' called from a Quarto rendering context, emits the HTML resources needed to
+#' display SLC output.
+#'
+#' @return `NULL`, invisibly. Called for its side effects.
+#' @examples
+#' setup_slc_quarto()
 #' @export
 setup_slc_quarto <- function() {
   # Register the knitr engine if not already registered
@@ -60,6 +68,7 @@ setup_slc_quarto <- function() {
   if (is_quarto_context()) {
     cat(as.character(slc_quarto_resources()))
   }
+  invisible(NULL)
 }
 
 #' Check if we're in a Quarto rendering context

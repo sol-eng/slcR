@@ -3,6 +3,9 @@
 \name{Slc}
 \alias{Slc}
 \title{RapidMiner SLC Connection Interface}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator. Call \code{Slc$new()} to start an SLC process and return a connection object.
+}
 \description{
 The \code{Slc} class provides the main interface for connecting to and interacting
 with RapidMiner SLC (Statistical Language Compiler). It manages the SLC process,

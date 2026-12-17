@@ -3,6 +3,9 @@
 \name{OrbObject}
 \alias{OrbObject}
 \title{ORB Object Reference}
+\value{
+An \link[R6:R6Class]{R6::R6Class} generator for remote object references.
+}
 \description{
 Represents a reference to a remote object in the ORB
 }
