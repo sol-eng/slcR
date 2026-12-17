@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
 
-Run SAS language code from R using the 'RapidMiner SLC' (Statistical Language Compiler) engine. Communicates with a local installation of 'SLC' by implementing its Object Request Broker (ORB) protocol and 'WPS Link' interface natively in R, so no 'Python' dependency is needed. Provides tools to submit code, retrieve logs and listings, manage libraries, datasets and macro variables, and transfer data frames between R and 'SLC'. Also registers a 'knitr' engine and ships a 'Quarto' extension so that 'SLC' code chunks can be executed inside documents. Requires a separate installation of 'RapidMiner SLC'.
+Run SAS language code from R using the 'RapidMiner SLC' (Statistical Language Compiler) engine. Communicates with a local installation of 'SLC' by implementing its Object Request Broker (ORB) protocol and 'WPS Link' interface directly in R, so no 'Python' dependency is needed. Provides tools to submit code, retrieve logs and listings, manage libraries, datasets and macro variables, and transfer data frames between R and 'SLC'. Also registers a 'knitr' engine and ships a 'Quarto' extension so that 'SLC' code chunks can be executed inside documents. Requires a separate installation of 'RapidMiner SLC'.
 }
 \seealso{
 Useful links:

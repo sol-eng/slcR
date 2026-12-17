@@ -9,7 +9,7 @@ Authors@R: c(
 Description: Run SAS language code from R using the 'RapidMiner SLC'
     (Statistical Language Compiler) engine. Communicates with a local
     installation of 'SLC' by implementing its Object Request Broker (ORB)
-    protocol and 'WPS Link' interface natively in R, so no 'Python'
+    protocol and 'WPS Link' interface directly in R, so no 'Python'
     dependency is needed. Provides tools to submit code, retrieve logs and
     listings, manage libraries, datasets and macro variables, and transfer
     data frames between R and 'SLC'. Also registers a 'knitr' engine and

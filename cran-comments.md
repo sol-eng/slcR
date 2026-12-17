@@ -1,3 +1,8 @@
+## Test environments
+
+* local macOS (aarch64), R 4.4.1
+* Windows Server 2022, R-devel (win-builder)
+
 ## R CMD check results
 
 0 errors | 0 warnings | 2 notes
