@@ -222,8 +222,10 @@ slc_engine <- function(options) {
       if (length(output_names) > 0) {
         for (output_name in output_names) {
           output_df <- work_lib$get_dataset_as_dataframe(output_name)
-          # Intentional assignment to global environment for Quarto workflow
-          assign(output_name, output_df, envir = knitr::knit_global())
+          # Intentional, user-requested (via the `output_data` chunk option)
+          # assignment into the environment the document is being knit in.
+          knit_env <- knitr::knit_global()
+          assign(output_name, output_df, envir = knit_env)
         }
       }
     },
